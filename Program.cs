@@ -7,15 +7,22 @@ namespace Narrative_Game
         static void Main(string[] args)
         {
             Character protagonist = new Character();
+            Console.WriteLine(protagonist.Name);
             while (true)
             {
-                protagonist.Name = Console.ReadLine() ?? "";
+                string name = Console.ReadLine() ?? "";
 
-                if (!string.IsNullOrEmpty(protagonist.Name) && !protagonist.Name.All(char.IsWhiteSpace))
+                if (!string.IsNullOrEmpty(name) && !name.All(char.IsWhiteSpace))
+                {
+                    protagonist.Name = name;
+                    break;
+                }
+                else
                 {
                     break;
                 }
             }
+            Console.WriteLine(protagonist.Name);
         }
     }
 }
