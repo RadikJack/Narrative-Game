@@ -20,8 +20,8 @@ namespace Narrative_Game.Mechanics
         {
             while (true)
             {
-                string? input = Console.ReadLine();
-                if (int.TryParse(input, out int choice) && choice >= 1 && choice <= totalChoices)
+                char input = Console.ReadKey(true).KeyChar;
+                if (int.TryParse(input.ToString(), out int choice) && choice >= 1 && choice <= totalChoices)
                 {
                     return choice - 1;
                 }
